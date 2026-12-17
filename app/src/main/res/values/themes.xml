@@ -1,3 +1,5 @@
 <resources>
-    <style name="Theme.FLCTL" parent="Theme.MaterialComponents.DayNight.NoActionBar"/>
+    <style name="Theme.FLCTL" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
+    </style>
 </resources>

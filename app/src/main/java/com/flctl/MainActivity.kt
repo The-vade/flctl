@@ -14,6 +14,7 @@ import kotlinx.coroutines.withContext
 class MainActivity : AppCompatActivity() {
     private lateinit var outputView: TextView
     private lateinit var scrollView: ScrollView
+    private lateinit var progressBar: View
 
     private val actionButtons: List<Button> by lazy {
         listOf(
@@ -22,6 +23,7 @@ class MainActivity : AppCompatActivity() {
             findViewById<Button>(R.id.unknownCommonButton),
             findViewById<Button>(R.id.unknownAllButton),
             findViewById<Button>(R.id.restoreButton),
+            findViewById<Button>(R.id.rebootButton),
         )
     }
 
@@ -31,40 +33,38 @@ class MainActivity : AppCompatActivity() {
 
         outputView = findViewById(R.id.outputView)
         scrollView = findViewById(R.id.scrollView)
+        progressBar = findViewById(R.id.progressBar)
 
-        findViewById<Button>(R.id.statusButton).setOnClickListener {
-            runAsset("status.sh")
-        }
-        findViewById<Button>(R.id.disableFlButton).setOnClickListener {
-            runAsset("disable_fl.sh")
-        }
-        findViewById<Button>(R.id.unknownCommonButton).setOnClickListener {
-            runAsset("enable_unknown.sh")
-        }
-        findViewById<Button>(R.id.unknownAllButton).setOnClickListener {
-            runAsset("enable_unknown_all.sh")
-        }
-        findViewById<Button>(R.id.restoreButton).setOnClickListener {
-            runAsset("restore.sh")
-        }
+        findViewById<Button>(R.id.statusButton).setOnClickListener { runAsset("status.sh") }
+        findViewById<Button>(R.id.disableFlButton).setOnClickListener { runAsset("disable_fl.sh") }
+        findViewById<Button>(R.id.unknownCommonButton).setOnClickListener { runAsset("enable_unknown.sh") }
+        findViewById<Button>(R.id.unknownAllButton).setOnClickListener { runAsset("enable_unknown_all.sh") }
+        findViewById<Button>(R.id.restoreButton).setOnClickListener { runAsset("restore.sh") }
         findViewById<Button>(R.id.rebootButton).setOnClickListener {
+            setBusy(true)
+            outputView.text = "Rebooting...\n"
             lifecycleScope.launch {
-                outputView.append("\n\n[rebooting...]")
                 withContext(Dispatchers.IO) {
                     Shell.runScript(this@MainActivity, "reboot")
                 }
+                setBusy(false)
             }
         }
 
         if (!Shell.isRootAvailable()) {
-            outputView.text = "❌ Root недоступен. Приложение не может работать."
+            outputView.text = "Root недоступен. Приложение не может работать."
             actionButtons.forEach { it.isEnabled = false }
         }
     }
 
+    private fun setBusy(busy: Boolean) {
+        progressBar.visibility = if (busy) View.VISIBLE else View.GONE
+        actionButtons.forEach { it.isEnabled = !busy }
+    }
+
     private fun runAsset(name: String) {
-        actionButtons.forEach { it.isEnabled = false }
-        outputView.text = "⏳ Выполняется $name...\n\n"
+        setBusy(true)
+        outputView.text = "Running $name...\n\n"
         scrollBottom()
 
         lifecycleScope.launch {
@@ -75,12 +75,10 @@ class MainActivity : AppCompatActivity() {
 
             outputView.append(result.output)
             outputView.append("\n\n[exit=${result.code}]")
-            if (name != "status.sh") {
-                outputView.append("\n\n✅ Готово.")
-            }
+            if (name != "status.sh") outputView.append("\n\nГотово.")
 
             scrollBottom()
-            actionButtons.forEach { it.isEnabled = true }
+            setBusy(false)
         }
     }
 
