@@ -26,3 +26,12 @@ done
 echo ""
 echo "=== FL-related secure settings ==="
 settings list secure 2>/dev/null | grep -iE 'family|parental|kids|daily_limit|bedtime' || true
+
+echo ""
+echo "=== Backup ==="
+if [ -f /data/local/tmp/flctl_backup/created ]; then
+    echo "created: $(cat /data/local/tmp/flctl_backup/created)"
+    echo "appops entries: $(wc -l < /data/local/tmp/flctl_backup/appops 2>/dev/null || echo 0)"
+else
+    echo "no backup (restore will use system defaults)"
+fi

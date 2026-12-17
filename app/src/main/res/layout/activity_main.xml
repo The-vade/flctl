@@ -25,6 +25,11 @@
         android:layout_height="wrap_content"
         android:text="📦 Unknown Sources (all apps)"/>
 
+    <Button android:id="@+id/restoreButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="♻️ Restore to Before"/>
+
     <Button android:id="@+id/rebootButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

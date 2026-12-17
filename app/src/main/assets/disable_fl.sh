@@ -1,5 +1,21 @@
 echo "=== Removing Family Link ==="
 
+# === Backup originals (once) ===
+BACKUP_DIR=/data/local/tmp/flctl_backup
+if [ ! -f "$BACKUP_DIR/created" ]; then
+  mkdir -p "$BACKUP_DIR"
+  date > "$BACKUP_DIR/created"
+  for spec in "secure install_non_market_apps" "global install_non_market_apps" \
+              "global verifier_verify_adb_installs" "global package_verifier_enable"; do
+    sc=$(echo "$spec" | cut -d' ' -f1)
+    ky=$(echo "$spec" | cut -d' ' -f2)
+    settings get "$sc" "$ky" 2>/dev/null > "$BACKUP_DIR/${sc}_${ky}"
+  done
+  settings list secure 2>/dev/null | grep -iE 'family|parental|kids|daily_limit|bedtime' > "$BACKUP_DIR/secure_fl"
+  settings list global 2>/dev/null | grep -iE 'family|parental|kids|daily_limit|bedtime' > "$BACKUP_DIR/global_fl"
+  echo "[*] Оригинальные настройки забэкаплены"
+fi
+
 echo ""
 echo "[*] Active admins before:"
 dpm list-active-admin 2>/dev/null || true
@@ -41,4 +57,4 @@ echo "[*] Active admins after:"
 dpm list-active-admin 2>/dev/null || true
 
 echo ""
-echo "✅ Family Link отключён. Перезагрузка настоятельно рекомендуется."
+echo "✅ Family Link отключён. Перезагрузка рекомендуется."

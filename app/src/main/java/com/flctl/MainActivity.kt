@@ -21,6 +21,7 @@ class MainActivity : AppCompatActivity() {
             findViewById<Button>(R.id.disableFlButton),
             findViewById<Button>(R.id.unknownCommonButton),
             findViewById<Button>(R.id.unknownAllButton),
+            findViewById<Button>(R.id.restoreButton),
         )
     }
 
@@ -42,6 +43,9 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.unknownAllButton).setOnClickListener {
             runAsset("enable_unknown_all.sh")
+        }
+        findViewById<Button>(R.id.restoreButton).setOnClickListener {
+            runAsset("restore.sh")
         }
         findViewById<Button>(R.id.rebootButton).setOnClickListener {
             lifecycleScope.launch {
@@ -72,7 +76,7 @@ class MainActivity : AppCompatActivity() {
             outputView.append(result.output)
             outputView.append("\n\n[exit=${result.code}]")
             if (name != "status.sh") {
-                outputView.append("\n\n✅ Готово. Рекомендуется перезагрузка.")
+                outputView.append("\n\n✅ Готово.")
             }
 
             scrollBottom()
