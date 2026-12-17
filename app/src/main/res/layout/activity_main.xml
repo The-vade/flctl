@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <Button android:id="@+id/statusButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📊 Status"/>
+
+    <Button android:id="@+id/disableFlButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🔓 Disable Family Link + Remove Limits"/>
+
+    <Button android:id="@+id/unknownCommonButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📦 Unknown Sources (common apps)"/>
+
+    <Button android:id="@+id/unknownAllButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📦 Unknown Sources (all apps)"/>
+
+    <Button android:id="@+id/rebootButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🔄 Reboot"/>
+
+    <ScrollView android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="16dp"
+        android:background="#111111"
+        android:padding="8dp">
+
+        <TextView android:id="@+id/outputView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#00FF00"
+            android:typeface="monospace"
+            android:textSize="12sp"
+            android:text="Ready."/>
+    </ScrollView>
+</LinearLayout>
