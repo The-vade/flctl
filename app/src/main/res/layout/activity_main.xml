@@ -17,7 +17,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Root control panel"
+        android:text="Панель управления root"
         style="@style/TextAppearance.Material3.BodyMedium"
         android:textColor="?attr/colorOnSurfaceVariant"/>
 
@@ -35,13 +35,13 @@
         android:id="@+id/disableFlButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Disable Family Link + Remove Limits"
+        android:text="Отключить Family Link и лимиты"
         style="@style/Widget.Material3.Button"/>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="UNKNOWN SOURCES"
+        android:text="НЕИЗВЕСТНЫЕ ИСТОЧНИКИ"
         style="@style/TextAppearance.Material3.LabelMedium"
         android:textColor="?attr/colorPrimary"
         android:letterSpacing="0.08"
@@ -52,7 +52,7 @@
         android:id="@+id/unknownCommonButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Unknown Sources (common apps)"
+        android:text="Неизвестные источники (основные)"
         style="@style/Widget.Material3.Button.TonalButton"/>
 
     <com.google.android.material.button.MaterialButton
@@ -60,13 +60,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Unknown Sources (all apps)"
+        android:text="Неизвестные источники (все)"
         style="@style/Widget.Material3.Button.TonalButton"/>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="SYSTEM"
+        android:text="СИСТЕМА"
         style="@style/TextAppearance.Material3.LabelMedium"
         android:textColor="?attr/colorPrimary"
         android:letterSpacing="0.08"
@@ -77,7 +77,7 @@
         android:id="@+id/restoreButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Restore to Before"
+        android:text="Восстановить как было"
         style="@style/Widget.Material3.Button.OutlinedButton"/>
 
     <LinearLayout
@@ -92,7 +92,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginEnd="4dp"
-            android:text="Status"
+            android:text="Статус"
             style="@style/Widget.Material3.Button.TextButton"/>
 
         <com.google.android.material.button.MaterialButton
@@ -101,7 +101,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginStart="4dp"
-            android:text="Reboot"
+            android:text="Перезагрузка"
             style="@style/Widget.Material3.Button.OutlinedButton"/>
     </LinearLayout>
 
@@ -142,7 +142,7 @@
                 android:lineSpacingExtra="2dp"
                 android:textColor="?attr/colorOnSurface"
                 android:textIsSelectable="true"
-                android:text="Ready."/>
+                android:text="Готово."/>
         </ScrollView>
     </com.google.android.material.card.MaterialCardView>
 </LinearLayout>

@@ -42,7 +42,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.restoreButton).setOnClickListener { runAsset("restore.sh") }
         findViewById<Button>(R.id.rebootButton).setOnClickListener {
             setBusy(true)
-            outputView.text = "Rebooting...\n"
+            outputView.text = "Перезагрузка...\n"
             lifecycleScope.launch {
                 withContext(Dispatchers.IO) {
                     Shell.runScript(this@MainActivity, "reboot")
@@ -64,7 +64,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun runAsset(name: String) {
         setBusy(true)
-        outputView.text = "Running $name...\n\n"
+        outputView.text = "Выполняется $name...\n\n"
         scrollBottom()
 
         lifecycleScope.launch {
@@ -74,7 +74,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             outputView.append(result.output)
-            outputView.append("\n\n[exit=${result.code}]")
+            outputView.append("\n\n[код выхода: ${result.code}]")
             if (name != "status.sh") outputView.append("\n\nГотово.")
 
             scrollBottom()

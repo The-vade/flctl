@@ -1,6 +1,5 @@
-echo "=== Enable unknown sources (targeted) ==="
+echo "=== Неизвестные источники (основные) ==="
 
-# === Backup originals (once) ===
 BACKUP_DIR=/data/local/tmp/flctl_backup
 if [ ! -f "$BACKUP_DIR/created" ]; then
   mkdir -p "$BACKUP_DIR"
@@ -13,7 +12,7 @@ if [ ! -f "$BACKUP_DIR/created" ]; then
   done
   settings list secure 2>/dev/null | grep -iE 'family|parental|kids|daily_limit|bedtime' > "$BACKUP_DIR/secure_fl"
   settings list global 2>/dev/null | grep -iE 'family|parental|kids|daily_limit|bedtime' > "$BACKUP_DIR/global_fl"
-  echo "[*] Оригинальные настройки забэкаплены"
+  echo "[*] Оригинальные настройки сохранены в бэкап"
 fi
 
 settings put secure install_non_market_apps 1 2>/dev/null || true
@@ -31,11 +30,11 @@ for p in $(pm list packages 2>/dev/null | sed 's/^package://' | grep -iE "$patte
         echo "$p|$state" >> "$BACKUP_DIR/appops"
     fi
     if appops set "$p" REQUEST_INSTALL_PACKAGES allow 2>/dev/null; then
-        echo "  ✓ $p"
+        echo "  ок: $p"
         granted=$((granted + 1))
     fi
 done
 
 echo ""
-echo "✅ REQUEST_INSTALL_PACKAGES выдан $granted пакетам."
-echo "   Исходные значения сохранены — Restore вернёт их обратно."
+echo "REQUEST_INSTALL_PACKAGES выдан $granted пакетам."
+echo "Исходные значения сохранены — «Восстановить как было» вернёт их обратно."
